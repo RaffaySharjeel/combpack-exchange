@@ -1,0 +1,6 @@
+{
+  "name": "Combpack – Surplus & Off-Cut Exchange",
+  "description": "Karachi B2B marketplace connecting carton factories with workshops and e-commerce sellers for surplus corrugated sheets, kraft roll ends, and die-cut trimmings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
