@@ -98,6 +98,10 @@ export function InquiriesLogSection({ inquiries }: InquiriesLogSectionProps) {
                   <p className="mt-0.5 text-xs text-[#5E6A63] dark:text-[#98A89E]">
                     {inq.businessName} ({inq.buyerName}) · {inq.pickupArea}
                   </p>
+                  <p className="mt-1 text-[11px] font-medium text-[#46544C] dark:text-[#B4C2B9]">
+                    {inq.deliveryOption ?? 'Self-Pickup (Gate)'} ·{' '}
+                    {inq.paymentMethod ?? 'Cash on Delivery (COD)'}
+                  </p>
                   <dl className="mt-3 grid grid-cols-2 gap-3 border-t border-[#ECEAE3] pt-3 text-xs dark:border-[#26302A]">
                     <div>
                       <dt className="text-[#68756E] dark:text-[#8E9D94]">
@@ -177,6 +181,10 @@ export function InquiriesLogSection({ inquiries }: InquiriesLogSectionProps) {
                           </div>
                           <div className="mt-0.5 text-xs text-[#5E6A63] dark:text-[#98A89E]">
                             {inq.buyerName} · <span className="font-mono">{inq.phone}</span>
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-[#68756E] dark:text-[#8E9D94]">
+                            {inq.deliveryOption ?? 'Self-Pickup (Gate)'} ·{' '}
+                            {inq.paymentMethod ?? 'Cash on Delivery (COD)'}
                           </div>
                         </td>
                         <td className="px-4 py-3.5 text-right align-top font-mono font-semibold text-[#17211C] tabular-nums dark:text-[#ECF1EE]">

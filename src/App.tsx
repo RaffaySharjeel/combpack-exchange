@@ -14,6 +14,7 @@ import {
   BatchCategory,
   BatchCondition,
   BatchInquiry,
+  Language,
   MaterialBatch,
   SortOption,
 } from './types';
@@ -23,6 +24,7 @@ const STORAGE_KEYS = {
   batches: 'combpack_batches_v1',
   inquiries: 'combpack_inquiries_v1',
   theme: 'combpack_theme_v1',
+  lang: 'combpack_lang_v1',
 };
 
 function loadStoredBatches(): MaterialBatch[] {
@@ -64,8 +66,19 @@ function loadInitialDarkMode(): boolean {
   return false;
 }
 
+function loadInitialLanguage(): Language {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEYS.lang);
+    if (stored === 'ur' || stored === 'en') return stored;
+  } catch {
+    // ignore storage errors
+  }
+  return 'en';
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(loadInitialDarkMode);
+  const [language, setLanguage] = useState<Language>(loadInitialLanguage);
   const [batches, setBatches] = useState<MaterialBatch[]>(loadStoredBatches);
   const [inquiries, setInquiries] = useState<BatchInquiry[]>(loadStoredInquiries);
 
@@ -76,6 +89,14 @@ export default function App() {
 
   const [activeBatch, setActiveBatch] = useState<MaterialBatch | null>(null);
   const [isListModalOpen, setIsListModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.lang, language);
+    } catch {
+      // ignore storage errors
+    }
+  }, [language]);
 
   // Sync dark mode class on <html>
   useEffect(() => {
@@ -204,12 +225,17 @@ export default function App() {
       <Navbar
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+        language={language}
+        onToggleLanguage={() =>
+          setLanguage((prev) => (prev === 'en' ? 'ur' : 'en'))
+        }
         onOpenListModal={() => setIsListModalOpen(true)}
         inquiryCount={inquiries.length}
       />
 
       <main>
         <HeroSection
+          language={language}
           totalDivertedKg={totalDivertedKg}
           avgSavingsPercent={avgSavingsPercent}
           activeBatchCount={activeBatchCount}

@@ -7,7 +7,13 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
-import { BatchInquiry, MaterialBatch } from '../types';
+import { getZoneDeliveryFee } from '../data/translations';
+import {
+  BatchInquiry,
+  DeliveryOption,
+  MaterialBatch,
+  PaymentMethod,
+} from '../types';
 import {
   clampNumber,
   formatKg,
@@ -34,6 +40,11 @@ export function BatchDetailModal({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const [requestedKg, setRequestedKg] = useState<number>(200);
+  const [deliveryOption, setDeliveryOption] =
+    useState<DeliveryOption>('Self-Pickup (Gate)');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
+    'Cash on Delivery (COD)'
+  );
   const [buyerName, setBuyerName] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [phone, setPhone] = useState('');
@@ -48,6 +59,8 @@ export function BatchDetailModal({
     if (batch) {
       const defaultKg = Math.min(250, Math.max(20, batch.weightKg));
       setRequestedKg(defaultKg);
+      setDeliveryOption('Self-Pickup (Gate)');
+      setPaymentMethod('Cash on Delivery (COD)');
       setBuyerName('');
       setBusinessName('');
       setPhone('');
@@ -84,9 +97,17 @@ export function BatchDetailModal({
 
   const minOrderKg = Math.min(20, batch.weightKg);
   const safeKg = clampNumber(requestedKg, minOrderKg, batch.weightKg);
-  const totalCostPkr = safeKg * batch.pricePerKgPkr;
+  const materialSubtotalPkr = safeKg * batch.pricePerKgPkr;
+  const deliveryFeePkr =
+    deliveryOption === 'Karachi Van Delivery'
+      ? getZoneDeliveryFee(batch.pickupArea)
+      : 0;
+  const totalCostPkr = materialSubtotalPkr + deliveryFeePkr;
   const newBoardEquivalentPkr = safeKg * batch.newBoardPricePerKgPkr;
-  const buyerSavingsPkr = Math.max(0, newBoardEquivalentPkr - totalCostPkr);
+  const buyerSavingsPkr = Math.max(
+    0,
+    newBoardEquivalentPkr - materialSubtotalPkr
+  );
   const factoryUpliftAboveScrapPkr = Math.max(
     0,
     safeKg * (batch.pricePerKgPkr - batch.scrapRatePerKgPkr)
@@ -132,6 +153,9 @@ export function BatchDetailModal({
       phone: cleanPhone,
       requestedKg: safeKg,
       pricePerKgPkr: batch.pricePerKgPkr,
+      deliveryOption,
+      deliveryFeePkr,
+      paymentMethod,
       estimatedTotalPkr: totalCostPkr,
       estimatedSavingsPkr: buyerSavingsPkr,
       note: cleanNote,
@@ -374,7 +398,25 @@ export function BatchDetailModal({
                 <dl className="mt-4 space-y-2.5 border-t border-[#ECEAE3] pt-4 text-sm dark:border-[#26302A]">
                   <div className="flex items-baseline justify-between">
                     <dt className="text-xs text-[#5E6A63] dark:text-[#98A89E]">
-                      Combpack Batch Total
+                      Material Subtotal ({formatKg(safeKg)})
+                    </dt>
+                    <dd className="font-mono text-sm font-semibold text-[#17211C] tabular-nums dark:text-[#ECF1EE]">
+                      {formatPKR(materialSubtotalPkr)}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between">
+                    <dt className="text-xs text-[#5E6A63] dark:text-[#98A89E]">
+                      {deliveryOption === 'Karachi Van Delivery'
+                        ? `Karachi Van Delivery (${batch.pickupArea})`
+                        : 'Gate Self-Pickup'}
+                    </dt>
+                    <dd className="font-mono text-xs font-semibold text-[#17211C] tabular-nums dark:text-[#ECF1EE]">
+                      {deliveryFeePkr > 0 ? formatPKR(deliveryFeePkr) : 'PKR 0'}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between border-t border-[#ECEAE3] pt-2 dark:border-[#26302A]">
+                    <dt className="text-xs font-semibold text-[#5E6A63] dark:text-[#98A89E]">
+                      Combpack Estimated Total
                     </dt>
                     <dd className="font-mono text-lg font-bold text-[#1B3B2B] tabular-nums dark:text-[#ECF1EE]">
                       {formatPKR(totalCostPkr)}
@@ -503,6 +545,56 @@ export function BatchDetailModal({
                         {errors.phone}
                       </p>
                     )}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="req-delivery-option"
+                        className="mb-1 block text-xs font-semibold text-[#46544C] dark:text-[#B4C2B9]"
+                      >
+                        Pickup / Delivery
+                      </label>
+                      <select
+                        id="req-delivery-option"
+                        value={deliveryOption}
+                        onChange={(e) =>
+                          setDeliveryOption(e.target.value as DeliveryOption)
+                        }
+                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      >
+                        <option value="Self-Pickup (Gate)">
+                          Self-Pickup (Gate · PKR 0)
+                        </option>
+                        <option value="Karachi Van Delivery">
+                          Karachi Van Delivery (+{formatPKR(getZoneDeliveryFee(batch.pickupArea))})
+                        </option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="req-payment-method"
+                        className="mb-1 block text-xs font-semibold text-[#46544C] dark:text-[#B4C2B9]"
+                      >
+                        Payment Method
+                      </label>
+                      <select
+                        id="req-payment-method"
+                        value={paymentMethod}
+                        onChange={(e) =>
+                          setPaymentMethod(e.target.value as PaymentMethod)
+                        }
+                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      >
+                        <option value="Cash on Delivery (COD)">
+                          Cash on Delivery (COD)
+                        </option>
+                        <option value="Bank Transfer / Raast">
+                          Bank Transfer / Raast
+                        </option>
+                      </select>
+                    </div>
                   </div>
 
                   <div>
