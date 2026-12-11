@@ -1,7 +1,10 @@
 import { ArrowDown, Plus } from 'lucide-react';
+import { COPY } from '../data/translations';
+import { Language } from '../types';
 import { formatKg } from '../utils/sanitize';
 
 interface HeroSectionProps {
+  language: Language;
   totalDivertedKg: number;
   avgSavingsPercent: number;
   activeBatchCount: number;
@@ -10,15 +13,19 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({
+  language,
   totalDivertedKg,
   avgSavingsPercent,
   activeBatchCount,
   onBrowseClick,
   onListClick,
 }: HeroSectionProps) {
+  const t = COPY[language];
+
   return (
     <section
       id="top"
+      dir={language === 'ur' ? 'rtl' : 'ltr'}
       className="border-b border-[#E4E2DC] bg-[#FAF9F6] py-8 sm:py-12 lg:py-14 dark:border-[#252E28] dark:bg-[#111613]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -27,17 +34,15 @@ export function HeroSection({
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#C87D32] dark:text-[#E5994B]">
-                Karachi Corrugated Surplus Network · Korangi, SITE, Landhi &amp; Port Qasim
+                {t.heroKicker}
               </p>
 
-              <h1 className="font-display mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance text-[#1B3B2B] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] dark:text-[#EDF4F0]">
-                Factory surplus corrugated board, priced between scrap and mill rate.
+              <h1 className="font-display mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance text-[#1B3B2B] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15] dark:text-[#EDF4F0]">
+                {t.heroHeadline}
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4A5750] dark:text-[#B3C1B8]">
-                Karachi carton plants recover real margin above raddi rates on unused sheets, kraft
-                roll ends, and die-cut trimmings. E-commerce sellers and workshops save up to 47%
-                below virgin sheet prices with direct factory pickup.
+                {t.heroSub}
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -46,7 +51,7 @@ export function HeroSection({
                   onClick={onBrowseClick}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#1B3B2B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#142D21] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C87D32] dark:bg-[#2A5B42] dark:hover:bg-[#336E50]"
                 >
-                  <span>Browse Surplus Batches</span>
+                  <span>{t.browseCta}</span>
                   <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
 
@@ -56,7 +61,7 @@ export function HeroSection({
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#1B3B2B]/30 bg-white px-6 py-3 text-sm font-semibold text-[#1B3B2B] transition-colors hover:border-[#1B3B2B] hover:bg-[#F3F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B] dark:border-[#394A40] dark:bg-[#19201C] dark:text-[#E2EDE7] dark:hover:bg-[#222B26]"
                 >
                   <Plus className="h-4 w-4 shrink-0 text-[#C87D32]" aria-hidden="true" />
-                  <span>List Factory Off-Cuts</span>
+                  <span>{t.listCta}</span>
                 </button>
               </div>
             </div>
@@ -68,25 +73,25 @@ export function HeroSection({
             >
               <div>
                 <dt className="text-xs font-medium text-[#5E6A63] dark:text-[#98A89E]">
-                  Diverted from Scrap
+                  {t.metricDiverted}
                 </dt>
                 <dd className="font-mono mt-1 text-lg font-semibold text-[#1B3B2B] tabular-nums sm:text-2xl dark:text-[#ECF1EE]">
                   {formatKg(totalDivertedKg)}
                 </dd>
               </div>
 
-              <div className="border-l border-[#E4E2DC] pl-3 sm:pl-6 dark:border-[#29332D]">
+              <div className="border-s border-[#E4E2DC] ps-3 sm:ps-6 dark:border-[#29332D]">
                 <dt className="text-xs font-medium text-[#5E6A63] dark:text-[#98A89E]">
-                  Avg. Buyer Savings
+                  {t.metricSavings}
                 </dt>
                 <dd className="font-mono mt-1 text-lg font-semibold text-[#C87D32] tabular-nums sm:text-2xl dark:text-[#E5994B]">
                   {avgSavingsPercent}%
                 </dd>
               </div>
 
-              <div className="border-l border-[#E4E2DC] pl-3 sm:pl-6 dark:border-[#29332D]">
+              <div className="border-s border-[#E4E2DC] ps-3 sm:ps-6 dark:border-[#29332D]">
                 <dt className="text-xs font-medium text-[#5E6A63] dark:text-[#98A89E]">
-                  Active Batches
+                  {t.metricBatches}
                 </dt>
                 <dd className="font-mono mt-1 text-lg font-semibold text-[#1B3B2B] tabular-nums sm:text-2xl dark:text-[#ECF1EE]">
                   {activeBatchCount}
@@ -105,10 +110,10 @@ export function HeroSection({
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-4 text-white sm:p-5">
               <p className="font-mono text-xs font-medium text-[#F2B370]">
-                Direct Mill-Gate Pickup · No Broker Markup
+                Direct Mill-Gate Pickup · Karachi Delivery Available
               </p>
               <p className="mt-0.5 text-sm font-medium text-white/95">
-                Verified pallet weights across 6 Karachi industrial zones
+                Verified pallet weights · COD &amp; Bank Transfer supported
               </p>
             </div>
           </div>
@@ -127,15 +132,15 @@ export function HeroSection({
               PKR 70 – 80 / kg
             </p>
           </div>
-          <div className="flex items-baseline justify-between border-t border-[#E4E2DC] pt-3 sm:block sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 dark:border-[#29332D]">
+          <div className="flex items-baseline justify-between border-t border-[#E4E2DC] pt-3 sm:block sm:border-s sm:border-t-0 sm:ps-6 sm:pt-0 dark:border-[#29332D]">
             <span className="text-xs font-semibold text-[#C87D32] dark:text-[#E5994B]">
-              Combpack Exchange Sweet Spot
+              Combpack Packages Sweet Spot
             </span>
             <p className="font-mono mt-0.5 text-sm font-semibold text-[#1B3B2B] tabular-nums dark:text-[#ECF1EE]">
               PKR 125 – 195 / kg
             </p>
           </div>
-          <div className="flex items-baseline justify-between border-t border-[#E4E2DC] pt-3 sm:block sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 dark:border-[#29332D]">
+          <div className="flex items-baseline justify-between border-t border-[#E4E2DC] pt-3 sm:block sm:border-s sm:border-t-0 sm:ps-6 sm:pt-0 dark:border-[#29332D]">
             <span className="text-xs font-medium text-[#5E6A63] dark:text-[#98A89E]">
               New Corrugated Sheet Price
             </span>

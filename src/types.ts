@@ -39,6 +39,12 @@ export interface MaterialBatch {
   createdAt: string;
 }
 
+export type Language = 'en' | 'ur';
+
+export type PaymentMethod = 'Cash on Delivery (COD)' | 'Bank Transfer / Raast';
+
+export type DeliveryOption = 'Self-Pickup (Gate)' | 'Karachi Van Delivery';
+
 export interface BatchInquiry {
   id: string;
   batchId: string;
@@ -49,6 +55,9 @@ export interface BatchInquiry {
   phone: string;
   requestedKg: number;
   pricePerKgPkr: number;
+  deliveryOption: DeliveryOption;
+  deliveryFeePkr: number;
+  paymentMethod: PaymentMethod;
   estimatedTotalPkr: number;
   estimatedSavingsPkr: number;
   note: string;
