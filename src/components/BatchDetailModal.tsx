@@ -490,7 +490,7 @@ export function BatchDetailModal({
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="e.g. Bilal Ahmed"
-                      className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                     />
                     {errors.buyerName && (
                       <p className="mt-1 text-xs font-medium text-[#B93815] dark:text-[#F48B6E]">
@@ -514,7 +514,7 @@ export function BatchDetailModal({
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Clifton Ceramics Studio"
-                      className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                     />
                     {errors.businessName && (
                       <p className="mt-1 text-xs font-medium text-[#B93815] dark:text-[#F48B6E]">
@@ -538,7 +538,7 @@ export function BatchDetailModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+92 300 1234567"
-                      className="font-mono min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      className="font-mono min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                     />
                     {errors.phone && (
                       <p className="mt-1 text-xs font-medium text-[#B93815] dark:text-[#F48B6E]">
@@ -561,7 +561,7 @@ export function BatchDetailModal({
                         onChange={(e) =>
                           setDeliveryOption(e.target.value as DeliveryOption)
                         }
-                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                       >
                         <option value="Self-Pickup (Gate)">
                           Self-Pickup (Gate · PKR 0)
@@ -585,7 +585,7 @@ export function BatchDetailModal({
                         onChange={(e) =>
                           setPaymentMethod(e.target.value as PaymentMethod)
                         }
-                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                        className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3 text-xs font-medium text-[#17211C] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                       >
                         <option value="Cash on Delivery (COD)">
                           Cash on Delivery (COD)
@@ -610,7 +610,7 @@ export function BatchDetailModal({
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="e.g. Sending Suzuki pickup tomorrow afternoon..."
-                      className="w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE]"
+                      className="w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#17211C] placeholder-[#7B8680] focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
                     />
                   </div>
 

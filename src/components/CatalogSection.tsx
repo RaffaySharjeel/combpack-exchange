@@ -195,7 +195,7 @@ export function CatalogSection({
                 onChange={(e) =>
                   onConditionChange(e.target.value as 'All' | BatchCondition)
                 }
-                className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm font-medium text-[#17211C] transition-colors focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882]"
+                className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm font-medium text-[#17211C] transition-colors focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
               >
                 {CONDITIONS.map((cond) => (
                   <option key={cond} value={cond}>
@@ -218,7 +218,7 @@ export function CatalogSection({
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => onSortChange(e.target.value as SortOption)}
-                className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm font-medium text-[#17211C] transition-colors focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882]"
+                className="min-h-[44px] w-full rounded-lg border border-[#DCD9D0] bg-[#FAF9F6] px-3.5 text-sm font-medium text-[#17211C] transition-colors focus:border-[#1B3B2B] focus:bg-white focus:outline-none dark:border-[#2E3A33] dark:bg-[#121714] dark:text-[#ECF1EE] dark:focus:border-[#62A882] dark:focus:bg-[#161D19]"
               >
                 <option value="savings-desc">Highest Savings (%)</option>
                 <option value="price-asc">Lowest Price (PKR/kg)</option>
